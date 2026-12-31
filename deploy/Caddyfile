@@ -1,0 +1,70 @@
+# =====================================================================
+# XP-Blog (XP Web OS) 生产环境 Caddyfile 配置（Debian 13）
+# 功能：
+#   1. 自动申请与续期 Let's Encrypt HTTPS 证书
+#   2. 开启 zstd / gzip 传输压缩，适配 1–5 Mbps 小带宽服务器
+#   3. /api/msn/stream 与 /api/* 反代到 Fastify 后端，关闭缓冲支持 SSE
+#   4. /rss.xml 反代到后端内存缓存订阅接口
+#   5. /uploads/* 直接由 Caddy 静态高效直出并附带长缓存头
+#   6. 其余前端路由回退到 /index.html，支持 Vue Router History 模式
+# 使用前请将 your-blog.example.com 替换为你的真实域名
+# 部署位置建议：/etc/caddy/Caddyfile，修改后执行 systemctl reload caddy
+# =====================================================================
+
+your-blog.example.com {
+	# 启用 zstd 与 gzip 压缩（小带宽优化）
+	encode zstd gzip
+
+	# 基础安全响应头
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# MSN 实时消息 SSE 长连接：必须禁用反向代理响应缓冲
+	handle /api/msn/stream {
+		reverse_proxy 127.0.0.1:3001 {
+			flush_interval -1
+			transport http {
+				read_timeout 0
+				write_timeout 0
+			}
+		}
+	}
+
+	# 后端 REST API 代理（同样禁用缓冲，防止流式或大 JSON 延迟）
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3001 {
+			flush_interval -1
+		}
+	}
+
+	# RSS 2.0 订阅代理
+	handle /rss.xml {
+		reverse_proxy 127.0.0.1:3001
+	}
+
+	# 用户上传的图片、涂鸦与示例音频直接由 Caddy 静态直出，减轻 Node 进程压力
+	handle /uploads/* {
+		root * /opt/xp-blog/apps/server/data
+		header Cache-Control "public, max-age=2592000, immutable"
+		file_server
+	}
+
+	# 前端静态资源与 Vue Router SPA 路由回退
+	handle {
+		root * /opt/xp-blog/apps/web/dist
+
+		# 对带哈希的构建产物开启一年不可变缓存
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+
+		# 其余 HTML 页面不长缓存，便于前端发版即时生效
+		@html path *.html /
+		header @html Cache-Control "no-cache"
+
+		try_files {path} /index.html
+		file_server
+	}
+}

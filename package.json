@@ -1,0 +1,24 @@
+{
+  "name": "xp-blog",
+  "private": true,
+  "version": "1.0.0",
+  "description": "轻量级、动态全栈 Windows XP 风格个人博客与复古桌面系统（XP Web OS）",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "dev:server": "pnpm --filter @xp-blog/server dev",
+    "dev:web": "pnpm --filter @xp-blog/web dev",
+    "build": "pnpm --filter @xp-blog/server build && pnpm --filter @xp-blog/web build",
+    "typecheck": "pnpm --filter @xp-blog/server typecheck && pnpm --filter @xp-blog/web typecheck",
+    "start": "pnpm --filter @xp-blog/server start"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}

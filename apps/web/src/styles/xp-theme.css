@@ -1,0 +1,915 @@
+/* =====================================================================
+ * XP Web OS 全局样式体系（Luna 经典蓝绿主题）
+ * 包含桌面、窗口标题栏、任务栏、开始菜单、右键菜单、气泡通知，
+ * 以及写字板现代排版区域与 /admin 后台样式隔离。
+ * ===================================================================== */
+
+:root {
+  --xp-taskbar-h: 34px;
+  --xp-blue-dark: #003c9d;
+  --xp-blue-mid: #0a58e6;
+  --xp-blue-light: #3c95ff;
+  --xp-green-top: #4cc244;
+  --xp-green-mid: #3a9c35;
+  --xp-green-bot: #2b7b27;
+  --xp-surface: #ece9d8;
+  --xp-border-blue: #0054e3;
+  --xp-font: 'Tahoma', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--xp-font);
+  font-size: 12px;
+  color: #111;
+}
+
+/* 允许 /admin 后台页面正常滚动 */
+body.admin-mode,
+body.admin-mode #app {
+  overflow: auto;
+  background: #f4f6fa;
+}
+
+/* ============ 桌面区域 ============ */
+.xp-desktop {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #3a6ea5;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  user-select: none;
+}
+
+.xp-desktop-icons {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  bottom: calc(var(--xp-taskbar-h) + 12px);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px 12px;
+  z-index: 2;
+}
+
+button.xp-desktop-icon:not(:disabled) {
+  width: 78px;
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  color: #fff;
+  text-align: center;
+}
+
+button.xp-desktop-icon:not(:disabled):hover {
+  background: rgba(11, 97, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+
+button.xp-desktop-icon:not(:disabled):active,
+button.xp-desktop-icon:not(:disabled):focus {
+  background: rgba(11, 97, 255, 0.34);
+  box-shadow: none;
+  outline: none;
+}
+
+button.xp-desktop-icon:not(:disabled).selected,
+button.xp-desktop-icon:not(:disabled).selected:hover {
+  background: rgba(11, 97, 255, 0.48);
+  border: 1px dotted rgba(255, 255, 255, 0.92);
+  box-shadow: none;
+}
+
+button.xp-desktop-icon:not(:disabled).selected .xp-desktop-icon-label {
+  background: #0b61ff;
+  padding: 0 3px;
+  border-radius: 1px;
+}
+
+.xp-desktop-icon-label {
+  font-size: 12px;
+  line-height: 1.25;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.98), 1px 1px 2px rgba(0, 0, 0, 0.85), 0 0 3px rgba(0, 0, 0, 0.65);
+  word-break: break-word;
+}
+
+/* ============ XP 通用窗口 ============ */
+.xp-window-shell {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #0054e3;
+  border-top-width: 0;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--xp-surface);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset -1px 0 0 rgba(0, 0, 0, 0.2),
+    0 10px 28px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  min-width: 260px;
+  min-height: 180px;
+}
+
+.xp-window-shell.inactive {
+  border-color: #7a96df;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.xp-window-shell.maximized {
+  border-radius: 0;
+  border-left-width: 0;
+  border-right-width: 0;
+  border-bottom-width: 0;
+}
+
+.xp-titlebar {
+  height: 30px;
+  padding: 0 6px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  cursor: move;
+  background: linear-gradient(
+    180deg,
+    #3d95ff 0%,
+    #0a58e6 14%,
+    #0054e3 68%,
+    #003c9d 100%
+  );
+  border-radius: 5px 5px 0 0;
+  color: #ffffff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.xp-window-shell.inactive .xp-titlebar {
+  background: linear-gradient(180deg, #9db9eb 0%, #7a96df 35%, #6d89d4 100%);
+  color: #e6eeff;
+}
+
+.xp-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.xp-titlebar-text {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-titlebar-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+button.xp-ctrl-btn:not(:disabled) {
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  min-width: 0;
+  border-radius: 3px;
+  border: 1px solid #ffffff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #5ea5ff 0%, #1665e8 55%, #0c48b8 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+button.xp-ctrl-btn:not(:disabled):hover {
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+button.xp-ctrl-btn:not(:disabled):active,
+button.xp-ctrl-btn:not(:disabled):focus {
+  filter: brightness(0.92);
+  background: linear-gradient(180deg, #4b94f0 0%, #1256cc 55%, #093a96 100%);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+
+button.xp-ctrl-btn:not(:disabled).close {
+  background: linear-gradient(180deg, #f0957d 0%, #d84323 55%, #a82810 100%);
+}
+
+button.xp-ctrl-btn:not(:disabled).close:active,
+button.xp-ctrl-btn:not(:disabled).close:focus {
+  background: linear-gradient(180deg, #e07b62 0%, #c03518 55%, #8f200c 100%);
+}
+
+.xp-window-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--xp-surface);
+  user-select: text;
+}
+
+/* 缩放手柄 */
+.xp-resize-handle {
+  position: absolute;
+  z-index: 10;
+}
+.xp-resize-e { top: 30px; right: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
+.xp-resize-w { top: 30px; left: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
+.xp-resize-s { left: 8px; right: 8px; bottom: 0; height: 6px; cursor: ns-resize; }
+.xp-resize-se { right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+.xp-resize-sw { left: 0; bottom: 0; width: 12px; height: 12px; cursor: nesw-resize; }
+
+/* ============ 任务栏与开始菜单 ============ */
+.xp-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--xp-taskbar-h);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    #3183f5 0%,
+    #245edb 14%,
+    #1f54c4 85%,
+    #1941a5 100%
+  );
+  border-top: 1px solid #59a0ff;
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+
+button.xp-start-btn:not(:disabled) {
+  height: 100%;
+  padding: 0 16px 0 10px;
+  min-width: 96px;
+  border: none;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(180deg, #5fd355 0%, #3ca637 16%, #318d2d 84%, #256e22 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    2px 0 5px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  font-style: italic;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+button.xp-start-btn:not(:disabled):hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    2px 0 5px rgba(0, 0, 0, 0.3);
+}
+
+button.xp-start-btn:not(:disabled).open,
+button.xp-start-btn:not(:disabled):active,
+button.xp-start-btn:not(:disabled):focus {
+  filter: brightness(0.94);
+  background: linear-gradient(180deg, #3a9633 0%, #2c7a28 50%, #215e1e 100%);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+  outline: none;
+}
+
+.xp-task-list {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.xp-task-list::-webkit-scrollbar {
+  display: none;
+}
+
+button.xp-task-item:not(:disabled) {
+  height: 26px;
+  min-width: 96px;
+  max-width: 170px;
+  flex: 0 1 155px;
+  padding: 0 8px;
+  border-radius: 3px;
+  border: 1px solid #164096;
+  background: linear-gradient(180deg, #4b8bf5 0%, #306ee0 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  overflow: hidden;
+  outline: none;
+}
+
+button.xp-task-item:not(:disabled):hover {
+  filter: brightness(1.08);
+  background: linear-gradient(180deg, #5a96f8 0%, #3a77e6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+button.xp-task-item:not(:disabled):focus {
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+button.xp-task-item:not(:disabled).active,
+button.xp-task-item:not(:disabled).active:hover,
+button.xp-task-item:not(:disabled).active:focus,
+button.xp-task-item:not(:disabled):active {
+  background: linear-gradient(180deg, #163e93 0%, #1c4fb8 55%, #2058c9 100%);
+  border-color: #0e2e70;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.52);
+  color: #ffffff;
+  font-weight: 700;
+  filter: none;
+}
+
+.xp-task-item-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xp-tray {
+  height: 100%;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #1a9be8 0%, #0e7bd1 18%, #0a63b3 100%);
+  border-left: 1px solid #10498f;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 12px;
+}
+
+button.xp-tray-btn:not(:disabled) {
+  padding: 2px 4px;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  font-size: 11px;
+  outline: none;
+}
+
+button.xp-tray-btn:not(:disabled):hover,
+button.xp-tray-btn:not(:disabled):active,
+button.xp-tray-btn:not(:disabled):focus {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  outline: none;
+}
+
+.xp-tray-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  padding-left: 2px;
+}
+
+/* ============ 两栏式开始菜单 ============ */
+.xp-start-menu {
+  position: fixed;
+  left: 0;
+  bottom: var(--xp-taskbar-h);
+  width: 348px;
+  max-width: 96vw;
+  z-index: 9500;
+  border-radius: 8px 8px 0 0;
+  border: 2px solid #003c9d;
+  overflow: hidden;
+  box-shadow: 4px -4px 18px rgba(0, 0, 0, 0.38);
+  background: #fff;
+}
+
+.xp-start-header {
+  height: 54px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #4b9bff 0%, #1c66de 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.xp-start-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xp-start-body {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border-top: 2px solid #e68a2e;
+}
+
+.xp-start-left {
+  padding: 6px;
+  background: #ffffff;
+  border-right: 1px solid #95bdee;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.xp-start-right {
+  padding: 6px;
+  background: #d3e5fa;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+button.xp-start-item:not(:disabled),
+a.xp-start-item {
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-size: 12px;
+  color: #122645;
+  cursor: pointer;
+  outline: none;
+}
+
+button.xp-start-item:not(:disabled):hover,
+button.xp-start-item:not(:disabled):active,
+button.xp-start-item:not(:disabled):focus,
+a.xp-start-item:hover {
+  background: #2f71cd;
+  color: #ffffff;
+  box-shadow: none;
+  outline: none;
+}
+
+.xp-start-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(0, 60, 157, 0.16);
+}
+
+.xp-start-footer {
+  padding: 6px 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: linear-gradient(180deg, #4389ef 0%, #1c5bd1 100%);
+}
+
+/* ============ 右键菜单 ============ */
+.xp-context-menu {
+  position: fixed;
+  min-width: 168px;
+  padding: 3px;
+  z-index: 9800;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+button.xp-context-item:not(:disabled) {
+  width: 100%;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  font-size: 12px;
+  color: #111;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  outline: none;
+}
+
+button.xp-context-item:not(:disabled):hover,
+button.xp-context-item:not(:disabled):active,
+button.xp-context-item:not(:disabled):focus {
+  background: #316ac5;
+  color: #fff;
+  box-shadow: none;
+  outline: none;
+}
+
+.xp-context-sep {
+  height: 1px;
+  margin: 3px 2px;
+  background: #d9d6cb;
+}
+
+/* ============ XP 淡黄色气泡通知 ============ */
+.xp-balloon {
+  position: fixed;
+  right: 12px;
+  bottom: calc(var(--xp-taskbar-h) + 12px);
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px;
+  z-index: 9400;
+  border-radius: 7px;
+  border: 1px solid #000000;
+  background: #ffffe1;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+  color: #111;
+  cursor: pointer;
+}
+
+.xp-balloon::after {
+  content: '';
+  position: absolute;
+  right: 26px;
+  bottom: -10px;
+  border-width: 10px 10px 0 0;
+  border-style: solid;
+  border-color: #ffffe1 transparent transparent transparent;
+  filter: drop-shadow(1px 1px 0 #000);
+}
+
+.xp-balloon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.xp-balloon-close {
+  border: 1px solid #aca899;
+  background: #f5f4ea;
+  width: 16px;
+  height: 16px;
+  min-width: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: 11px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.xp-balloon-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #333;
+  word-break: break-word;
+}
+
+/* ============ 写字板现代排版隔离区 ============ */
+.writer-markdown-body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.82;
+  color: #1f2937;
+  word-break: break-word;
+}
+
+.writer-markdown-body h1,
+.writer-markdown-body h2,
+.writer-markdown-body h3 {
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+  margin: 1.4em 0 0.6em;
+  scroll-margin-top: 16px;
+}
+
+.writer-markdown-body h1 { font-size: 1.7em; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.35em; margin-top: 0.2em; }
+.writer-markdown-body h2 { font-size: 1.35em; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.2em; }
+.writer-markdown-body h3 { font-size: 1.12em; }
+.writer-markdown-body p { margin: 0.85em 0; }
+.writer-markdown-body ul,
+.writer-markdown-body ol { padding-left: 1.6em; margin: 0.7em 0; }
+.writer-markdown-body li { margin: 0.3em 0; }
+.writer-markdown-body a { color: #1d4ed8; text-decoration: none; }
+.writer-markdown-body a:hover { text-decoration: underline; }
+.writer-markdown-body img { max-width: 100%; border-radius: 6px; margin: 12px 0; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+.writer-markdown-body blockquote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 4px solid #3b82f6;
+  background: #f1f5f9;
+  color: #334155;
+  border-radius: 0 6px 6px 0;
+}
+.writer-markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 13.5px;
+}
+.writer-markdown-body th,
+.writer-markdown-body td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  text-align: left;
+}
+.writer-markdown-body th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+.writer-markdown-body :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eef2ff;
+  color: #c2410c;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.md-code-block {
+  margin: 1em 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #22272e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.md-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: #2d333b;
+  color: #adbac7;
+  font-size: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.md-copy-btn {
+  padding: 2px 8px;
+  min-width: 0;
+  border: 1px solid #545d68;
+  border-radius: 4px;
+  background: #373e47;
+  color: #cdd9e5;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.md-copy-btn:hover {
+  background: #444c56;
+}
+
+.md-code-block pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ============ 移动端自动降级 (< 768px) ============ */
+@media (max-width: 767px) {
+  .xp-desktop-icons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    right: 12px;
+    align-content: start;
+    gap: 8px 4px;
+  }
+
+  .xp-desktop-icon {
+    width: auto;
+  }
+
+  .xp-task-item {
+    min-width: 68px;
+    max-width: 120px;
+  }
+
+  .xp-window-shell {
+    border-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+  }
+
+  .xp-titlebar {
+    border-radius: 0;
+    cursor: default;
+  }
+
+  .xp-resize-handle {
+    display: none;
+  }
+}
+
+/* ============ 经典关机灰度褪色特效 ============ */
+.xp-desktop.shutting-down {
+  transition: filter 1.15s ease;
+  filter: grayscale(1) brightness(0.84);
+  pointer-events: none;
+}
+
+/* ============ 三套 Windows XP 主题换肤（Luna 蓝 / 橄榄绿 / 经典银） ============ */
+
+/* 1. 橄榄绿主题 (Olive Green) */
+:root[data-xp-theme='luna-olive'] .xp-window-shell {
+  border-color: #849364;
+}
+:root[data-xp-theme='luna-olive'] .xp-titlebar {
+  background: linear-gradient(180deg, #b8c68f 0%, #9ab06f 18%, #839a58 72%, #6d8147 100%);
+}
+:root[data-xp-theme='luna-olive'] .xp-window-shell.inactive {
+  border-color: #b5bfa0;
+}
+:root[data-xp-theme='luna-olive'] .xp-window-shell.inactive .xp-titlebar {
+  background: linear-gradient(180deg, #d5dbc5 0%, #c1c9af 100%);
+  color: #4f593b;
+  text-shadow: none;
+}
+:root[data-xp-theme='luna-olive'] button.xp-ctrl-btn:not(:disabled) {
+  background: linear-gradient(180deg, #c2d49a 0%, #8ea85e 58%, #6d8542 100%);
+}
+:root[data-xp-theme='luna-olive'] button.xp-ctrl-btn:not(:disabled).close {
+  background: linear-gradient(180deg, #f0957d 0%, #d84323 55%, #a82810 100%);
+}
+:root[data-xp-theme='luna-olive'] .xp-taskbar {
+  background: linear-gradient(180deg, #b9c98d 0%, #96ab6a 16%, #839656 84%, #6b7d42 100%);
+  border-top-color: #d6e3ae;
+}
+:root[data-xp-theme='luna-olive'] button.xp-task-item:not(:disabled) {
+  background: linear-gradient(180deg, #c3d499 0%, #98ad6b 100%);
+  border-color: #5c6e37;
+  color: #1f2b0d;
+}
+:root[data-xp-theme='luna-olive'] button.xp-task-item:not(:disabled):hover {
+  background: linear-gradient(180deg, #cde0a3 0%, #a5ba78 100%);
+}
+:root[data-xp-theme='luna-olive'] button.xp-task-item:not(:disabled).active,
+:root[data-xp-theme='luna-olive'] button.xp-task-item:not(:disabled).active:hover,
+:root[data-xp-theme='luna-olive'] button.xp-task-item:not(:disabled):active {
+  background: linear-gradient(180deg, #62753b 0%, #788d4d 100%);
+  border-color: #465428;
+  color: #ffffff;
+}
+:root[data-xp-theme='luna-olive'] .xp-tray {
+  background: linear-gradient(180deg, #c5d49e 0%, #9fb570 20%, #8ba15c 100%);
+  border-left-color: #677842;
+}
+:root[data-xp-theme='luna-olive'] button.xp-start-btn:not(:disabled) {
+  background: linear-gradient(180deg, #f3a45b 0%, #d97a26 18%, #bf6619 84%, #9c500f 100%);
+}
+:root[data-xp-theme='luna-olive'] button.xp-start-btn:not(:disabled).open,
+:root[data-xp-theme='luna-olive'] button.xp-start-btn:not(:disabled):active {
+  background: linear-gradient(180deg, #cc6f1f 0%, #a65512 100%);
+}
+:root[data-xp-theme='luna-olive'] .xp-start-menu {
+  border-color: #6d8147;
+}
+:root[data-xp-theme='luna-olive'] .xp-start-header,
+:root[data-xp-theme='luna-olive'] .xp-start-footer {
+  background: linear-gradient(180deg, #b8c68f 0%, #839a58 100%);
+}
+:root[data-xp-theme='luna-olive'] .xp-start-right {
+  background: #e5ead7;
+}
+:root[data-xp-theme='luna-olive'] button.xp-start-item:not(:disabled):hover,
+:root[data-xp-theme='luna-olive'] a.xp-start-item:hover {
+  background: #93a070;
+}
+
+/* 2. 经典金属银主题 (Silver) */
+:root[data-xp-theme='luna-silver'] .xp-window-shell {
+  border-color: #7d8594;
+}
+:root[data-xp-theme='luna-silver'] .xp-titlebar {
+  background: linear-gradient(180deg, #e3e6ee 0%, #b9bfce 24%, #99a1b5 72%, #7c8497 100%);
+  color: #1f2937;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+:root[data-xp-theme='luna-silver'] .xp-window-shell.inactive .xp-titlebar {
+  background: linear-gradient(180deg, #f0f2f7 0%, #d8dce6 100%);
+  color: #64748b;
+  text-shadow: none;
+}
+:root[data-xp-theme='luna-silver'] button.xp-ctrl-btn:not(:disabled) {
+  background: linear-gradient(180deg, #f3f5fa 0%, #c6ccd9 55%, #9da5b5 100%);
+  color: #1e293b;
+}
+:root[data-xp-theme='luna-silver'] button.xp-ctrl-btn:not(:disabled).close {
+  background: linear-gradient(180deg, #f0957d 0%, #d84323 55%, #a82810 100%);
+  color: #fff;
+}
+:root[data-xp-theme='luna-silver'] .xp-taskbar {
+  background: linear-gradient(180deg, #e4e7f0 0%, #bdc3d1 18%, #9fa6b8 84%, #828a9c 100%);
+  border-top-color: #ffffff;
+}
+:root[data-xp-theme='luna-silver'] button.xp-task-item:not(:disabled) {
+  background: linear-gradient(180deg, #f2f4fa 0%, #c9cfdc 100%);
+  border-color: #6d7585;
+  color: #1e293b;
+}
+:root[data-xp-theme='luna-silver'] button.xp-task-item:not(:disabled):hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d8dde8 100%);
+}
+:root[data-xp-theme='luna-silver'] button.xp-task-item:not(:disabled).active,
+:root[data-xp-theme='luna-silver'] button.xp-task-item:not(:disabled).active:hover,
+:root[data-xp-theme='luna-silver'] button.xp-task-item:not(:disabled):active {
+  background: linear-gradient(180deg, #7f879a 0%, #98a0b3 100%);
+  border-color: #5b6272;
+  color: #ffffff;
+}
+:root[data-xp-theme='luna-silver'] .xp-tray {
+  background: linear-gradient(180deg, #eaedf5 0%, #c4cbd9 20%, #a8b0c2 100%);
+  border-left-color: #7c8496;
+  color: #1f2937;
+}
+:root[data-xp-theme='luna-silver'] button.xp-tray-btn:not(:disabled) {
+  color: #1f2937;
+}
+:root[data-xp-theme='luna-silver'] .xp-start-menu {
+  border-color: #707887;
+}
+:root[data-xp-theme='luna-silver'] .xp-start-header,
+:root[data-xp-theme='luna-silver'] .xp-start-footer {
+  background: linear-gradient(180deg, #d7dce8 0%, #8f98ab 100%);
+  color: #111827;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+:root[data-xp-theme='luna-silver'] .xp-start-right {
+  background: #e9ecf2;
+}
+:root[data-xp-theme='luna-silver'] button.xp-start-item:not(:disabled):hover,
+:root[data-xp-theme='luna-silver'] a.xp-start-item:hover {
+  background: #7c879c;
+}

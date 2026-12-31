@@ -1,0 +1,53 @@
+# =====================================================================
+# XP-Blog (XP Web OS) Debian 13 systemd 服务单元文件
+# 部署步骤：
+#   1. sudo cp deploy/xp-blog.service /etc/systemd/system/xp-blog.service
+#   2. sudo systemctl daemon-reload
+#   3. sudo systemctl enable --now xp-blog
+#   4. sudo systemctl status xp-blog
+# 资源护栏说明：
+#   - --max-old-space-size=256 限制 V8 老生代堆上限，防止内存飙升
+#   - MemoryMax=350M 作为 cgroup 硬上限保护 2G 小内存服务器
+#   - 正常运行态常驻内存通常仅 45MB–75MB
+# =====================================================================
+
+[Unit]
+Description=XP-Blog (XP Web OS) Node.js Backend Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/xp-blog/apps/server
+
+# 从项目根目录加载环境变量（文件不存在时不报错）
+EnvironmentFile=-/opt/xp-blog/.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3001
+
+# 启动已编译的 Fastify 后端（生产 Debian 13 使用 Node.js v22+）
+ExecStart=/usr/bin/node --max-old-space-size=256 /opt/xp-blog/apps/server/dist/index.js
+
+# 自动重启策略
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# 内存与基础安全护栏
+MemoryMax=350M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/xp-blog/apps/server/data
+
+# 日志输出到 systemd journal（可用 journalctl -u xp-blog -f 查看）
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=xp-blog
+
+[Install]
+WantedBy=multi-user.target

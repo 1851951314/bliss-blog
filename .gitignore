@@ -1,0 +1,38 @@
+# 依赖与缓存
+node_modules/
+.pnpm-store/
+.vite/
+
+# 构建与编译产物
+dist/
+apps/*/dist/
+*.tsbuildinfo
+
+# 日志与环境变量
+*.log
+pnpm-debug.log*
+.env
+.env.*
+!.env.example
+
+# SQLite 运行期数据、上传与备份（保留上传目录占位）
+apps/server/data/*.db
+apps/server/data/*.db-wal
+apps/server/data/*.db-shm
+apps/server/data/*.db-journal
+apps/server/data/uploads/*
+!apps/server/data/uploads/.gitkeep
+backups/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI 代理规则与配置
+AGENTS.md
+.agent/
